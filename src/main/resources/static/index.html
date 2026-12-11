@@ -1,0 +1,234 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobTrack | Application Tracker</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="app-container">
+
+        <aside class="sidebar">
+            <h2 class="logo">JobTrack<span>.</span></h2>
+
+            <nav>
+                <a href="#dashboard" data-page="dashboard" class="active">Dashboard</a>
+                <a href="#applications-section" data-page="applications">My Applications</a>
+                <a href="#analytics" data-page="analytics">Analytics</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <p>Stay organized.</p>
+                <p>Land your dream job.</p>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Track your job search journey.</p>
+                </div>
+
+                <button id="addApplicationBtn">
+                    + Add Application
+                </button>
+            </header>
+
+            <!-- DASHBOARD PAGE -->
+            <section class="page-section dashboard-page active-page" data-page="dashboard">
+
+                <div class="stat-card">
+                    <p>Total Applications</p>
+                    <h2 id="totalCount">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Interviews</p>
+                    <h2 id="interviewCount">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Selected</p>
+                    <h2 id="selectedCount">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Rejected</p>
+                    <h2 id="rejectedCount">0</h2>
+                </div>
+
+            </section>
+
+            <!-- MY APPLICATIONS PAGE -->
+            <section class="page-section applications-section"
+                     id="applications-section"
+                     data-page="applications">
+
+                <div class="section-heading">
+                    <h2>Recent Applications</h2>
+
+                    <div class="filter-controls">
+                        <input
+                            type="text"
+                            id="searchInput"
+                            placeholder="Search company or role..."
+                        >
+
+                        <select id="statusFilter">
+                            <option value="All">All Statuses</option>
+                            <option value="Applied">Applied</option>
+                            <option value="Interview">Interview</option>
+                            <option value="Selected">Selected</option>
+                            <option value="Rejected">Rejected</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Company</th>
+                                <th>Job Role</th>
+                                <th>Location</th>
+                                <th>Type</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="applicationsTable"></tbody>
+                    </table>
+                </div>
+
+            </section>
+
+            <!-- ANALYTICS PAGE -->
+            <section class="page-section analytics-section"
+                     id="analytics"
+                     data-page="analytics">
+
+                <div class="section-header">
+                    <div>
+                        <h2>Analytics Overview</h2>
+                        <p>Track your job application progress.</p>
+                    </div>
+                </div>
+
+                <div class="charts-container">
+
+                    <div class="chart-card status-chart-card">
+                        <h3>Application Status</h3>
+
+                        <div class="pie-chart-wrapper">
+                            <canvas id="statusChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <h3>Monthly Applications</h3>
+                        <canvas id="monthlyChart"></canvas>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- ADD / EDIT APPLICATION MODAL -->
+            <div class="modal" id="applicationModal" hidden>
+                <div class="modal-content">
+
+                    <div class="modal-header">
+                        <h2>Add New Application</h2>
+
+                        <button
+                            type="button"
+                            id="closeModalBtn"
+                            class="close-btn"
+                        >
+                            &times;
+                        </button>
+                    </div>
+
+                    <form id="applicationForm">
+
+                        <label for="companyName">Company Name</label>
+                        <input
+                            type="text"
+                            id="companyName"
+                            required
+                            placeholder="e.g. TCS"
+                        >
+
+                        <label for="jobRole">Job Role</label>
+                        <input
+                            type="text"
+                            id="jobRole"
+                            required
+                            placeholder="e.g. Java Developer"
+                        >
+
+                        <label for="location">Location</label>
+                        <input
+                            type="text"
+                            id="location"
+                            required
+                            placeholder="e.g. Pune"
+                        >
+
+                        <label for="jobType">Job Type</label>
+                        <select id="jobType" required>
+                            <option value="">Select job type</option>
+                            <option value="Internship">Internship</option>
+                            <option value="Full-time">Full-time</option>
+                            <option value="Part-time">Part-time</option>
+                            <option value="Contract">Contract</option>
+                        </select>
+
+                        <label for="status">Application Status</label>
+                        <select id="status" required>
+                            <option value="Applied">Applied</option>
+                            <option value="Interview">Interview</option>
+                            <option value="Selected">Selected</option>
+                            <option value="Rejected">Rejected</option>
+                        </select>
+
+                        <label for="applicationDate">Application Date</label>
+                        <input
+                            type="date"
+                            id="applicationDate"
+                            required
+                        >
+
+                        <div class="form-buttons">
+                            <button
+                                type="button"
+                                id="cancelBtn"
+                                class="cancel-btn"
+                            >
+                                Cancel
+                            </button>
+
+                            <button type="submit">
+                                Save Application
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+</html>
