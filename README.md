@@ -17,3 +17,17 @@ JobTrack provides a centralized dashboard where users can record job application
 - Analytics dashboard with visual charts
 - MySQL database integration for persistent storage
 - Backend input validation and error handling
+
+## Application Screenshots
+
+### Dashboard
+![Dashboard](jtscreenshots/dashboard.png)
+
+### My Applications
+![My Applications](jtscreenshots/applications.png)
+
+### Analytics
+![Analytics](jtscreenshots/analytics.png)
+
+### Add New Application
+![Add New Application](jtscreenshots/addapplication.png)
